@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
   --champagne: #C69A45;
@@ -507,7 +507,6 @@ select:focus-visible,
   width: 100%;
   height: 220px;
   background-color: #f3efea;
-  background-image: url("assets/service-sprite.png");
   background-position: center;
   background-size: 400% 300%;
   transition: filter .25s ease;
@@ -550,7 +549,6 @@ select:focus-visible,
 }
 
 .category-mehendi {
-  background-image: url("assets/service-sprite.png");
   background-position: 0 100%;
   background-size: 400% 300%;
 }
@@ -721,7 +719,7 @@ select:focus-visible,
   overflow: hidden;
   padding: 25px 6%;
   background-color: #e8eee8;
-  background-image: linear-gradient(90deg, #033b2ef5 0%, #033b2edc 42%, #033b2e55 72%, transparent), url("assets/service-sprite.png");
+  background-image: linear-gradient(90deg, #033b2ef5 0%, #033b2edc 42%, #033b2e55 72%, transparent);
   background-size: cover, 400% 300%;
 }
 
@@ -958,7 +956,6 @@ select:focus-visible,
 .gallery-photo {
   min-height: 235px;
   background-color: var(--champagne);
-  background-image: url("assets/service-sprite.png");
   background-size: 400% 300%;
   transition: filter .25s ease, transform .35s ease;
 }
@@ -2458,7 +2455,7 @@ body {
 .spotlight-card {
   border-radius: 14px;
   background-color: var(--surface-soft);
-  background-image: linear-gradient(90deg, #033b2ee8 0%, #033b2ecf 42%, #033b2e66 72%, #033b2e10), url("assets/service-sprite.png");
+  background-image: linear-gradient(90deg, #033b2ee8 0%, #033b2ecf 42%, #033b2e66 72%, #033b2e10);
   color: var(--white);
 }
 
@@ -2965,7 +2962,7 @@ body {
 .about-points li::before {
   margin-right: 9px;
   color: var(--emerald);
-  content: "✓";
+  content: "âœ“";
   font-weight: 700;
 }
 
@@ -4027,7 +4024,7 @@ body {
   min-height: 270px;
   padding: 30px 7%;
   border-radius: 12px;
-  background-image: linear-gradient(90deg, #033b2ef2 0%, #033b2ed9 42%, #033b2e55 76%, #033b2e12), url("assets/service-sprite.png");
+  background-image: linear-gradient(90deg, #033b2ef2 0%, #033b2ed9 42%, #033b2e55 76%, #033b2e12);
 }
 
 .spotlight-card h4 {
@@ -5051,7 +5048,7 @@ select:focus-visible,
 
 .spotlight-card {
   background-color: var(--surface-soft);
-  background-image: linear-gradient(90deg, #A50050F2 0%, #A50050D9 42%, #A5005055 76%, #A5005012), url("assets/service-sprite.png");
+  background-image: linear-gradient(90deg, #A50050F2 0%, #A50050D9 42%, #A5005055 76%, #A5005012);
 }
 
 .spotlight-card>div>span,
@@ -5900,7 +5897,6 @@ select:focus-visible,
   position: absolute;
   z-index: -1;
   inset: -5px;
-  background: url("assets/service-sprite.png") center 42% / cover no-repeat;
   content: "";
   filter: grayscale(1) blur(3px);
   opacity: .12;
@@ -6017,7 +6013,7 @@ select:focus-visible,
 }
 
 .service-detail::after {
-  content: "  ↗";
+  content: "  â†—";
   font-size: 15px;
 }
 
@@ -6658,7 +6654,7 @@ select:focus-visible,
   border-radius: 50%;
   background: #f3a6c4;
   color: var(--white);
-  content: "✓";
+  content: "âœ“";
   font-size: 14px;
 }
 
@@ -6755,7 +6751,6 @@ select:focus-visible,
     font-size: 12px;
   }
 }
-
 
 /* =========================================================================
    RESPONSIVE POLISH, HERO FIX, FLUID TYPOGRAPHY & GORAKHPUR SEO SECTION
@@ -7218,7 +7213,6 @@ p,
   font-size: 12px !important;
 }
 
-
 /* =========================================================================
    HD HERO VIDEO CLARITY & CINEMATIC RESPONSIVE HERO LAYOUT
    ========================================================================= */
@@ -7450,10 +7444,9 @@ p,
   }
 }
 
-
 /* =========================================================================
    HOME-SALON PLATFORM STRUCTURE (LOCATION PILL, SEARCH, CATEGORY GRID,
-   3-COLUMN SERVICES, TRENDING PACKAGES) — MYHOMEPARLOUR THEME
+   3-COLUMN SERVICES, TRENDING PACKAGES) â€” MYHOMEPARLOUR THEME
    ========================================================================= */
 
 /* Header location pill */
@@ -7950,7 +7943,7 @@ p,
 }
 
 .package-list li::before {
-  content: "✓";
+  content: "âœ“";
   color: var(--rose-gold);
   font-weight: 700;
   flex-shrink: 0;
@@ -7967,7 +7960,6 @@ p,
     grid-template-columns: 1fr;
   }
 }
-
 
 /* =========================================================================
    CINEMATIC FULL-BLEED HD HERO & TRANSPARENT TOP HEADER (REFERENCE STYLE)
@@ -8258,10 +8250,9 @@ p,
   }
 }
 
-
 /* =========================================================================
    SERVICES WE OFFER, 6 MINI CATEGORIES, DUAL PROMO BANNERS & SPOTLIGHT
-   (MATCHING REFERENCE SCREENSHOTS — MYHOMEPARLOUR PREMIUM BRANDING)
+   (MATCHING REFERENCE SCREENSHOTS â€” MYHOMEPARLOUR PREMIUM BRANDING)
    ========================================================================= */
 
 .ym-offer-section {
@@ -8661,7 +8652,6 @@ p,
   }
 }
 
-
 /* =========================================================================
    1. SHORT COMPACT "OUR SERVICES" SECTION (YESMADAM CATEGORY-CLICK STYLE)
    2. LEFT-TO-RIGHT ONE-BY-ONE REVIEWS CAROUSEL
@@ -9006,7 +8996,6 @@ p,
   }
 }
 
-
 /* =========================================================================
    FINAL RESPONSIVE & HERO VIDEO VISIBILITY TUNING (LAPTOP + MOBILE)
    ========================================================================= */
@@ -9041,7 +9030,7 @@ html, body {
   }
 }
 
-/* Laptop 1280px–1366px compact height balance */
+/* Laptop 1280pxâ€“1366px compact height balance */
 @media (min-width: 901px) and (max-height: 760px) {
   .hero.hero-cinema {
     min-height: 88svh !important;
@@ -9200,7 +9189,6 @@ html, body {
   }
 }
 
-
 /* =========================================================================
    CALL & WHATSAPP BUTTONS (FLOATING DOCK + CONTACT SECTION)
    ========================================================================= */
@@ -9330,7 +9318,6 @@ html, body {
   }
 }
 
-
 /* About Section Main Video Styling */
 .about-feature video,
 .about-video {
@@ -9341,7 +9328,6 @@ html, body {
   object-position: center;
   background: #201720;
 }
-
 
 /* Larger, Unobstructed About Video + Fix Right-Edge Text Clipping */
 .about-section {

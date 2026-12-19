@@ -1,4 +1,4 @@
-const serviceImageSources = [
+﻿const serviceImageSources = [
   'assets/service-facial-ritual.jpg',
   'assets/service-manicure.jpg',
   'assets/service-pedicure.jpg',
@@ -19,19 +19,19 @@ const serviceImageSources = [
 ];
 
 const services = [
-  { name: 'Facial ritual', category: 'beauty', label: 'A LITTLE GLOW', duration: '60–75 min', image: 0 },
-  { name: 'Manicure care', category: 'beauty', label: 'MOST LOVED', duration: '45–60 min', image: 1 },
+  { name: 'Facial ritual', category: 'beauty', label: 'A LITTLE GLOW', duration: '60â€“75 min', image: 0 },
+  { name: 'Manicure care', category: 'beauty', label: 'MOST LOVED', duration: '45â€“60 min', image: 1 },
   { name: 'Pedicure care', category: 'beauty', label: 'SLOW DOWN', duration: '60 min', image: 2 },
   { name: 'Head & shoulder reset', category: 'spa', label: 'UNWIND', duration: '30 min', image: 3 },
-  { name: 'Men’s spa care', category: 'spa', label: 'A MOMENT TO UNWIND', duration: 'By consultation', image: 14 },
+  { name: 'Menâ€™s spa care', category: 'spa', label: 'A MOMENT TO UNWIND', duration: 'By consultation', image: 14 },
   { name: 'Hair spa ritual', category: 'hair', label: 'HAIR CARE', duration: '60 min', image: 4 },
   { name: 'Haircut & style', category: 'hair', label: 'FRESH START', duration: '45 min', image: 5 },
-  { name: 'Men’s grooming', category: 'grooming', label: 'FEEL LIKE YOU', duration: '45–60 min', image: 6 },
+  { name: 'Menâ€™s grooming', category: 'grooming', label: 'FEEL LIKE YOU', duration: '45â€“60 min', image: 6 },
   { name: 'Party-ready look', category: 'makeup', label: 'MAKE IT A MOMENT', duration: '90 min', image: 7 },
   { name: 'Pre-bridal care', category: 'prebridal', label: 'FOR YOUR BIG DAY', duration: 'By consultation', image: 15 },
   { name: 'HydraGlo facial', category: 'beauty', label: 'A DEEPER GLOW', duration: '75 min', image: 9 },
   { name: 'Hair styling', category: 'hair', label: 'STYLE YOUR WAY', duration: '45 min', image: 10 },
-  { name: 'Men’s haircut', category: 'grooming', label: 'FRESH CUT', duration: '30 min', image: 11 },
+  { name: 'Menâ€™s haircut', category: 'grooming', label: 'FRESH CUT', duration: '30 min', image: 11 },
   { name: 'Mehendi at home', category: 'mehendi', label: 'WEDDING DETAILS', duration: 'By consultation', image: 12 },
   { name: 'Waxing & hair removal', category: 'beauty', label: 'SMOOTH SKIN CARE', duration: 'By consultation', image: 13 },
   { name: 'Body spa ritual', category: 'spa', label: 'BODY & WELLNESS', duration: 'By consultation', image: 16 },
@@ -43,15 +43,15 @@ const serviceDescriptions = {
   'Manicure care': 'Shape, care for and finish your nails in the comfort of home.',
   'Pedicure care': 'A relaxing foot-care ritual for a polished, refreshed feel.',
   'Head & shoulder reset': 'Set aside a moment for gentle head and shoulder care.',
-  'Men’s spa care': 'A restorative at-home spa experience, arranged by consultation.',
+  'Menâ€™s spa care': 'A restorative at-home spa experience, arranged by consultation.',
   'Hair spa ritual': 'Make time for a nourishing hair-care and spa session.',
   'Haircut & style': 'Refresh your look with an at-home cut and styling session.',
-  'Men’s grooming': 'A comfortable at-home grooming session tailored to your style.',
+  'Menâ€™s grooming': 'A comfortable at-home grooming session tailored to your style.',
   'Party-ready look': 'Makeup for celebrations and special evenings at home.',
   'Pre-bridal care': 'Explore beauty-care options as you prepare for your wedding.',
   'HydraGlo facial': 'A hydrating facial experience for a refreshed-looking complexion.',
   'Hair styling': 'Choose an at-home style for a special day or everyday look.',
-  'Men’s haircut': 'A convenient at-home haircut, arranged around your routine.',
+  'Menâ€™s haircut': 'A convenient at-home haircut, arranged around your routine.',
   'Mehendi at home': 'Add a personal touch to your celebration with mehendi.',
   'Waxing & hair removal': 'Hair-removal services can be discussed by consultation.',
   'Body spa ritual': 'Unwind with a body-care experience arranged by consultation.',
@@ -110,11 +110,11 @@ function observeRevealTargets(root = document) {
 
 function cardTemplate(service, index) {
   const photoSrc = serviceImageSources[service.image];
-  const photoAlt = `${service.name} — at-home salon service in Gorakhpur, Uttar Pradesh`;
+  const photoAlt = `${service.name} â€” at-home salon service in Gorakhpur, Uttar Pradesh`;
   const description = serviceDescriptions[service.name];
   return `<article class="service-card" data-category="${service.category}" data-service="${index}" tabindex="0" aria-label="${service.name}">
     <div class="service-art"><img class="service-photo" src="${photoSrc}" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
-    <div class="service-info"><h3>${service.name}</h3><p class="service-description">${description}</p><div class="service-meta">At-home service · ${service.duration}</div>
+    <div class="service-info"><h3>${service.name}</h3><p class="service-description">${description}</p><div class="service-meta">At-home service Â· ${service.duration}</div>
     </div>
   </article>`;
 }
@@ -145,7 +145,7 @@ function renderServices(filter, query = '') {
 
   if (searchStatus) {
     if (normalizedQuery) {
-      searchStatus.innerHTML = `Showing <strong>${matches.length}</strong> result${matches.length === 1 ? '' : 's'} for “${normalizedQuery.replace(/[<>"']/g, '')}” <button type="button" class="service-search-clear" id="clearSearchBtn">Clear</button>`;
+      searchStatus.innerHTML = `Showing <strong>${matches.length}</strong> result${matches.length === 1 ? '' : 's'} for â€œ${normalizedQuery.replace(/[<>"']/g, '')}â€ <button type="button" class="service-search-clear" id="clearSearchBtn">Clear</button>`;
       const clearBtn = document.querySelector('#clearSearchBtn');
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
@@ -319,7 +319,7 @@ document.querySelector('#continueBooking').addEventListener('click', () => {
     return;
   }
   result.classList.remove('error');
-  result.innerHTML = `<strong>Preview ready — nothing is booked.</strong><br>${service.name} · ${service.duration}<br>${selectedDate.toLocaleDateString()} · ${preferredTime}<br>Area PIN: ${postal}<br><small>Your personal details are not shown or sent. No slot has been reserved.</small>`;
+  result.innerHTML = `<strong>Preview ready â€” nothing is booked.</strong><br>${service.name} Â· ${service.duration}<br>${selectedDate.toLocaleDateString()} Â· ${preferredTime}<br>Area PIN: ${postal}<br><small>Your personal details are not shown or sent. No slot has been reserved.</small>`;
 });
 
 document.querySelector('#faqList').innerHTML = faqs.map(([question, answer], index) => `
@@ -467,7 +467,6 @@ if (reviewCarousel && reviewTrack) {
   showReviewSlide(0);
   startReviewAuto();
 }
-
 
 /* Single place to update your real Call & WhatsApp number later */
 const BUSINESS_PHONE = '+910000000000'; // e.g. '+919876543210'
