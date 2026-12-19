@@ -115,7 +115,6 @@ function cardTemplate(service, index) {
   return `<article class="service-card" data-category="${service.category}" data-service="${index}" tabindex="0" aria-label="${service.name}">
     <div class="service-art"><img class="service-photo" src="${photoSrc}" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
     <div class="service-info"><h3>${service.name}</h3><p class="service-description">${description}</p><div class="service-meta">At-home service · ${service.duration}</div>
-      <div class="service-bottom"><span class="service-detail">Explore this service</span><button class="add-service" type="button" aria-label="Explore ${service.name}">+</button></div>
     </div>
   </article>`;
 }
@@ -124,9 +123,48 @@ function selectService(index) {
   openModal(index);
 }
 
-function renderServices(filter) {
-  grid.innerHTML = services.map((service, index) => ({ service, index }))
-    .filter(({ service }) => service.category === filter)
+const searchStatus = document.querySelector('#serviceSearchStatus');
+const searchForm = document.querySelector('#heroSearchForm');
+const searchInput = document.querySelector('#serviceSearchInput');
+let currentSearchQuery = '';
+
+function renderServices(filter, query = '') {
+  const normalizedQuery = query.trim().toLowerCase();
+  const matches = services.map((service, index) => ({ service, index }))
+    .filter(({ service }) => filter === 'all' || service.category === filter)
+    .filter(({ service }) => {
+      if (!normalizedQuery) return true;
+      const desc = (serviceDescriptions[service.name] || '').toLowerCase();
+      return (
+        service.name.toLowerCase().includes(normalizedQuery) ||
+        service.category.toLowerCase().includes(normalizedQuery) ||
+        service.label.toLowerCase().includes(normalizedQuery) ||
+        desc.includes(normalizedQuery)
+      );
+    });
+
+  if (searchStatus) {
+    if (normalizedQuery) {
+      searchStatus.innerHTML = `Showing <strong>${matches.length}</strong> result${matches.length === 1 ? '' : 's'} for “${normalizedQuery.replace(/[<>"']/g, '')}” <button type="button" class="service-search-clear" id="clearSearchBtn">Clear</button>`;
+      const clearBtn = document.querySelector('#clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          currentSearchQuery = '';
+          if (searchInput) searchInput.value = '';
+          applyServiceFilter('beauty');
+        });
+      }
+    } else {
+      searchStatus.innerHTML = '';
+    }
+  }
+
+  if (matches.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--taupe);padding:24px 0;">No matching services found. Try searching for facial, waxing, hair spa, makeup, mehendi, or grooming.</p>';
+    return;
+  }
+
+  grid.innerHTML = matches
     .map(({ service, index }) => cardTemplate(service, index))
     .join('');
   grid.querySelectorAll('.service-card').forEach(card => {
@@ -148,12 +186,41 @@ function applyServiceFilter(filter) {
     category.classList.toggle('active', category.dataset.categoryFilter === filter);
     category.setAttribute('aria-pressed', String(category.dataset.categoryFilter === filter));
   });
-  renderServices(filter);
+  renderServices(filter, currentSearchQuery);
 }
 applyServiceFilter('beauty');
 document.querySelectorAll('.service-category').forEach(category => category.addEventListener('click', () => {
   applyServiceFilter(category.dataset.categoryFilter);
 }));
+
+document.querySelectorAll('[data-jump-category]').forEach(tile => {
+  const goToCategory = () => {
+    currentSearchQuery = '';
+    if (searchInput) searchInput.value = '';
+    applyServiceFilter(tile.dataset.jumpCategory);
+    const servicesEl = document.querySelector('#services');
+    if (servicesEl) servicesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  tile.addEventListener('click', goToCategory);
+  if (tile.tagName !== 'BUTTON') {
+    tile.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        goToCategory();
+      }
+    });
+  }
+});
+
+if (searchForm && searchInput) {
+  searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    currentSearchQuery = searchInput.value;
+    applyServiceFilter('beauty');
+    const servicesEl = document.querySelector('#services');
+    if (servicesEl) servicesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 
 services.forEach((service, index) => {
   const option = document.createElement('option');
@@ -187,6 +254,9 @@ function closeModal() {
 }
 
 document.querySelectorAll('[data-open-booking]').forEach(button => button.addEventListener('click', () => openModal()));
+document.querySelectorAll('[data-open-booking-service]').forEach(button => button.addEventListener('click', () => {
+  openModal(Number(button.dataset.openBookingService));
+}));
 document.querySelector('.modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', event => {
   if (event.target === modal) closeModal();
@@ -344,3 +414,70 @@ if (serviceShowcase) {
 
   scheduleShowcaseRotation();
 }
+
+/* One-by-one Left-to-Right Auto-Sliding Reviews Carousel */
+const reviewCarousel = document.querySelector('#reviewCarousel');
+const reviewTrack = document.querySelector('#reviewTrack');
+if (reviewCarousel && reviewTrack) {
+  const slides = Array.from(reviewTrack.querySelectorAll('.review-slide'));
+  const dots = Array.from(reviewCarousel.querySelectorAll('.review-dot'));
+  const prevBtn = document.querySelector('#reviewPrev');
+  const nextBtn = document.querySelector('#reviewNext');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reviewIndex = 0;
+  let reviewTimer;
+
+  const showReviewSlide = index => {
+    reviewIndex = (index + slides.length) % slides.length;
+    reviewTrack.style.transform = `translateX(-${reviewIndex * 100}%)`;
+    dots.forEach((dot, i) => {
+      const isActive = i === reviewIndex;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-selected', String(isActive));
+    });
+  };
+
+  const stopReviewAuto = () => {
+    if (reviewTimer) {
+      window.clearInterval(reviewTimer);
+      reviewTimer = undefined;
+    }
+  };
+
+  const startReviewAuto = () => {
+    stopReviewAuto();
+    if (reducedMotion.matches || slides.length < 2) return;
+    reviewTimer = window.setInterval(() => showReviewSlide(reviewIndex + 1), 3800);
+  };
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { showReviewSlide(reviewIndex - 1); startReviewAuto(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { showReviewSlide(reviewIndex + 1); startReviewAuto(); });
+  dots.forEach(dot => dot.addEventListener('click', () => {
+    showReviewSlide(Number(dot.dataset.reviewDot));
+    startReviewAuto();
+  }));
+
+  reviewCarousel.addEventListener('mouseenter', stopReviewAuto);
+  reviewCarousel.addEventListener('mouseleave', startReviewAuto);
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) stopReviewAuto();
+    else startReviewAuto();
+  });
+
+  showReviewSlide(0);
+  startReviewAuto();
+}
+
+
+/* Single place to update your real Call & WhatsApp number later */
+const BUSINESS_PHONE = '+910000000000'; // e.g. '+919876543210'
+const BUSINESS_WHATSAPP = '910000000000'; // digits only with country code, e.g. '919876543210'
+const WHATSAPP_MESSAGE = 'Hi MyHomeParlour, I would like to enquire about at-home salon services in Gorakhpur.';
+
+document.querySelectorAll('[data-phone-link]').forEach(link => {
+  link.setAttribute('href', `tel:${BUSINESS_PHONE}`);
+});
+
+document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
+  link.setAttribute('href', `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`);
+});
