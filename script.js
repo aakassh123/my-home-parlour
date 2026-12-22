@@ -59,11 +59,11 @@ const serviceDescriptions = {
 };
 
 const faqs = [
-  ['Which areas do you serve in Gorakhpur and Uttar Pradesh?', 'MyHomeParlour serves Gorakhpur neighborhoods including Golghar, Civil Lines, Betiahata, Mohaddipur, Taramandal, Kunraghat, and Rustampur, as well as select areas across Uttar Pradesh. Availability may vary by service and exact location.'],
-  ['What should I expect during an at-home appointment?', 'The services shown here are presented as at-home salon experiences. Details and inclusions can vary by treatment; check the service information before arranging a real appointment.'],
-  ['Can I choose a time that works for me?', 'The appointment panel on this page is a preview only. It does not show live appointment slots or confirm a booking.'],
-  ['How do I know which service is right for me?', 'Browse the service categories and choose the treatment that best matches what you have in mind. Service-specific details should be confirmed before a real appointment.'],
-  ['Can I book through this website?', 'No. This is a front-end demonstration. The appointment panel only creates a sample summary in your browser and does not send personal details or submit a booking.']
+  ['Which cities and areas does MyHomeParlour serve?', 'MyHomeParlour accepts at-home salon and beauty service enquiries from across India, with primary coverage in Gorakhpur (Golghar, Civil Lines, Betiahata, Mohaddipur, Taramandal, Kunraghat, Rustampur), Lucknow, Noida, and Delhi. Availability may vary by service and exact location.'],
+  ['What is MyHomeParlour\'s phone number, WhatsApp, and email?', 'You can reach MyHomeParlour by phone or WhatsApp at +91 92899 28673, or by email at Myhomeparlour1024@gmail.com.'],
+  ['Where is MyHomeParlour\'s head office located?', 'MyHomeParlour\'s head office is located in Sector 41, Noida, Uttar Pradesh, India.'],
+  ['What at-home salon and beauty services does MyHomeParlour offer?', 'MyHomeParlour lists 17 at-home beauty and grooming services including facial rituals, HydraGlo facials, waxing, manicure, pedicure, hair spa, haircut and styling, party makeup, bridal makeup, pre-bridal care, mehendi at home, body spa, head and shoulder reset, men\'s haircut, men\'s grooming, and men\'s spa care.'],
+  ['How can I enquire about or book a home salon appointment?', 'Call or WhatsApp +91 92899 28673, or email Myhomeparlour1024@gmail.com to check availability and confirm your booking. The on-page appointment dialog is a local browser preview only and does not submit bookings.']
 ];
 
 const grid = document.querySelector('#serviceGrid');
@@ -113,7 +113,7 @@ function cardTemplate(service, index) {
   const photoAlt = `${service.name} — at-home salon service in Gorakhpur, Uttar Pradesh`;
   const description = serviceDescriptions[service.name];
   return `<article class="service-card" data-category="${service.category}" data-service="${index}" tabindex="0" aria-label="${service.name}">
-    <div class="service-art"><img class="service-photo" src="${photoSrc}" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
+    <div class="service-art"><img class="service-photo" src="${photoSrc}" width="400" height="250" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
     <div class="service-info"><h3>${service.name}</h3><p class="service-description">${description}</p><div class="service-meta">At-home service · ${service.duration}</div>
     </div>
   </article>`;
@@ -469,10 +469,10 @@ if (reviewCarousel && reviewTrack) {
 }
 
 
-/* Single place to update your real Call & WhatsApp number later */
-const BUSINESS_PHONE = '+910000000000'; // e.g. '+919876543210'
-const BUSINESS_WHATSAPP = '910000000000'; // digits only with country code, e.g. '919876543210'
-const WHATSAPP_MESSAGE = 'Hi MyHomeParlour, I would like to enquire about at-home salon services in Gorakhpur.';
+/* Verified MyHomeParlour Call & WhatsApp number */
+const BUSINESS_PHONE = '+919289928673';
+const BUSINESS_WHATSAPP = '919289928673';
+const WHATSAPP_MESSAGE = 'Hi MyHomeParlour, I would like to enquire about at-home salon services.';
 
 document.querySelectorAll('[data-phone-link]').forEach(link => {
   link.setAttribute('href', `tel:${BUSINESS_PHONE}`);
