@@ -9679,3 +9679,92 @@ main, section, header, footer, article, figure, form,
     min-height: 220px !important;
   }
 }
+
+
+/* Show more of the upper hero video cleanly on desktop & tablet */
+.hero.hero-cinema .hero-background-video {
+  object-position: center 4% !important;
+}
+
+@media (min-width: 901px) {
+  .hero.hero-cinema {
+    min-height: clamp(600px, 90svh, 880px) !important;
+    max-height: none !important;
+    padding-top: 84px !important;
+  }
+
+  .hero.hero-cinema .hero-background-video {
+    object-position: center top !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero.hero-cinema .hero-background-video {
+    object-position: center top !important;
+  }
+}
+
+
+/* Responsive Hero Video Balance Across Every Screen Size */
+@media (min-width: 1200px) {
+  .hero.hero-cinema {
+    min-height: clamp(580px, 86svh, 820px) !important;
+    padding-top: 84px !important;
+    padding-bottom: clamp(36px, 5vh, 56px) !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .hero.hero-cinema {
+    min-height: clamp(480px, 68vw, 660px) !important;
+    padding-top: 78px !important;
+    padding-bottom: 34px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero.hero-cinema {
+    min-height: clamp(380px, 56vw, 520px) !important;
+    padding: 76px 5% 28px !important;
+  }
+
+  .hero.hero-cinema .hero-background-video {
+    object-position: center top !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero.hero-cinema {
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+
+  .hero.hero-cinema .hero-background-video {
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  .hero-cinema-copy {
+    padding: 20px 16px 26px !important;
+  }
+
+  .hero-cinema-copy h1 {
+    font-size: clamp(21px, 6vw, 27px) !important;
+  }
+}
+
+
+/* Pure Native HD Hero Video Decoding — Zero Filter/Scale Softening */
+.hero.hero-cinema .hero-background-video {
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  image-rendering: auto !important;
+}
+
+.hero-cinema-scrim {
+  background: linear-gradient(180deg, rgba(12, 10, 14, 0) 0%, rgba(12, 10, 14, 0) 64%, rgba(12, 10, 14, 0.72) 100%) !important;
+}

@@ -348,6 +348,20 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
 }));
 
 if (heroVideo) {
+  const HERO_MAX_SECONDS = 40;
+  const HERO_PLAYBACK_SPEED = 1.35;
+  const applyHeroPlayback = () => {
+    heroVideo.playbackRate = HERO_PLAYBACK_SPEED;
+  };
+  applyHeroPlayback();
+  heroVideo.addEventListener('loadedmetadata', applyHeroPlayback);
+  heroVideo.addEventListener('play', applyHeroPlayback);
+  heroVideo.addEventListener('timeupdate', () => {
+    if (heroVideo.currentTime >= HERO_MAX_SECONDS) {
+      heroVideo.currentTime = 0;
+      if (!heroVideo.paused) heroVideo.play().catch(() => {});
+    }
+  });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   reducedMotion.addEventListener('change', event => {
     if (event.matches) heroVideo.pause();
