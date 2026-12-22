@@ -110,7 +110,7 @@ function observeRevealTargets(root = document) {
 
 function cardTemplate(service, index) {
   const photoSrc = serviceImageSources[service.image];
-  const photoAlt = `${service.name} — at-home salon service in Gorakhpur, Uttar Pradesh`;
+  const photoAlt = `${service.name} — salon at home service in India (Gorakhpur, Lucknow, Noida & Delhi) by MyHomeParlour`;
   const description = serviceDescriptions[service.name];
   return `<article class="service-card" data-category="${service.category}" data-service="${index}" tabindex="0" aria-label="${service.name}">
     <div class="service-art"><img class="service-photo" src="${photoSrc}" width="400" height="250" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
