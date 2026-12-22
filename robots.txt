@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myhomeparlour.in/sitemap.xml
+Sitemap: https://myhomeparlour.com/sitemap.xml
