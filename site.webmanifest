@@ -1,0 +1,28 @@
+{
+  "name": "MyHomeParlour — Salon at Home in India",
+  "short_name": "MyHomeParlour",
+  "description": "Hygienic salon & beauty parlour services at home across India — Lucknow, Delhi, Noida & Gorakhpur. Call/WhatsApp +91 92899 28673.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFF5F9",
+  "theme_color": "#E60063",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "assets/myhomeparlour-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/myhomeparlour-favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
