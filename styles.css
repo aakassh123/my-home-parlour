@@ -10105,3 +10105,99 @@ main, section, header, footer, article, figure, form,
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+
+/* Upgraded Fast Luxury Preloader (0.55s) */
+.mhp-preloader {
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fffdfd 0%, #ffeef6 55%, #f9d8e8 100%) !important;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease !important;
+}
+
+.mhp-preloader.is-done {
+  transform: scale(1.03);
+}
+
+.mhp-preloader-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 0, 99, 0.20) 0%, rgba(245, 185, 66, 0.14) 45%, transparent 72%);
+  filter: blur(22px);
+  animation: mhpPulse 1s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.mhp-preloader-inner {
+  position: relative;
+  z-index: 1;
+  gap: 10px !important;
+  animation: mhpPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mhp-preloader-ring {
+  width: 96px !important;
+  height: 96px !important;
+}
+
+.mhp-preloader-ring::before {
+  border: 3px solid rgba(230, 0, 99, 0.12) !important;
+  border-top-color: #e60063 !important;
+  border-right-color: #ff5ea5 !important;
+  animation: mhpSpin 0.65s linear infinite !important;
+}
+
+.mhp-preloader-ring::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: #f5b942;
+  border-left-color: #ffd97d;
+  animation: mhpSpinRev 0.9s linear infinite;
+}
+
+.mhp-preloader-ring img {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 15px !important;
+  box-shadow: 0 12px 28px rgba(165, 0, 80, 0.26) !important;
+}
+
+.mhp-preloader-brand {
+  font-size: 25px !important;
+}
+
+.mhp-preloader-tag {
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8f4769;
+  margin-bottom: 4px;
+}
+
+.mhp-preloader-bar {
+  width: 140px !important;
+  height: 3.5px !important;
+}
+
+.mhp-preloader-bar i {
+  background: linear-gradient(90deg, #ff2e85, #e60063, #f5b942) !important;
+  animation: mhpLoad 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes mhpSpinRev {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes mhpPulse {
+  from { transform: scale(0.92); opacity: 0.7; }
+  to { transform: scale(1.14); opacity: 1; }
+}
+
+@keyframes mhpPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

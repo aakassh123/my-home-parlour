@@ -555,8 +555,8 @@ if (careerForm) {
   if (!loader) return;
   const hide = () => {
     loader.classList.add('is-done');
-    window.setTimeout(() => loader.remove(), 400);
+    window.setTimeout(() => loader.remove(), 320);
   };
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.setTimeout(hide, prefersReduced ? 120 : 1000);
+  window.setTimeout(hide, prefersReduced ? 80 : 550);
 })();
