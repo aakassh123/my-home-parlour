@@ -59,7 +59,7 @@ const serviceDescriptions = {
 };
 
 const faqs = [
-  ['Which cities and areas does MyHomeParlour serve?', 'MyHomeParlour accepts at-home salon and beauty service enquiries from across India, with primary coverage in Gorakhpur (Golghar, Civil Lines, Betiahata, Mohaddipur, Taramandal, Kunraghat, Rustampur), Lucknow, Noida, and Delhi. Availability may vary by service and exact location.'],
+  ['Which cities and areas does MyHomeParlour serve?', 'MyHomeParlour accepts at-home salon and beauty service enquiries across India, with primary focus on Lucknow, Delhi, Noida, and Gorakhpur, plus select cities including Gurugram, Ghaziabad, Kanpur, Varanasi, and Jaipur. Availability varies by service and exact location.'],
   ['What is MyHomeParlour\'s phone number, WhatsApp, and email?', 'You can reach MyHomeParlour by phone or WhatsApp at +91 92899 28673, or by email at Myhomeparlour1024@gmail.com.'],
   ['Where is MyHomeParlour\'s head office located?', 'MyHomeParlour\'s head office is located in Sector 41, Noida, Uttar Pradesh, India.'],
   ['What at-home salon and beauty services does MyHomeParlour offer?', 'MyHomeParlour lists 17 at-home beauty and grooming services including facial rituals, HydraGlo facials, waxing, manicure, pedicure, hair spa, haircut and styling, party makeup, bridal makeup, pre-bridal care, mehendi at home, body spa, head and shoulder reset, men\'s haircut, men\'s grooming, and men\'s spa care.'],
@@ -110,7 +110,7 @@ function observeRevealTargets(root = document) {
 
 function cardTemplate(service, index) {
   const photoSrc = serviceImageSources[service.image];
-  const photoAlt = `${service.name} — salon at home service in India (Gorakhpur, Lucknow, Noida & Delhi) by MyHomeParlour`;
+  const photoAlt = `${service.name} — salon at home service in India (Lucknow, Delhi, Noida & Gorakhpur) by MyHomeParlour`;
   const description = serviceDescriptions[service.name];
   return `<article class="service-card" data-category="${service.category}" data-service="${index}" tabindex="0" aria-label="${service.name}">
     <div class="service-art"><img class="service-photo" src="${photoSrc}" width="400" height="250" alt="${photoAlt}" loading="lazy" decoding="async"><span class="service-tag">${service.label}</span></div>
@@ -129,6 +129,7 @@ const searchInput = document.querySelector('#serviceSearchInput');
 let currentSearchQuery = '';
 
 function renderServices(filter, query = '') {
+  if (!grid) return;
   const normalizedQuery = query.trim().toLowerCase();
   const matches = services.map((service, index) => ({ service, index }))
     .filter(({ service }) => filter === 'all' || service.category === filter)
@@ -495,3 +496,67 @@ document.querySelectorAll('[data-phone-link]').forEach(link => {
 document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
   link.setAttribute('href', `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`);
 });
+
+
+/* Career Application Form -> Direct WhatsApp Message */
+const careerForm = document.querySelector('#careerForm');
+if (careerForm) {
+  const careerStatus = document.querySelector('#careerStatus');
+  careerForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = (document.querySelector('#careerName')?.value || '').trim();
+    const email = (document.querySelector('#careerEmail')?.value || '').trim();
+    const phone = (document.querySelector('#careerPhone')?.value || '').replace(/\D/g, '');
+    const role = (document.querySelector('#careerRole')?.value || '').trim();
+    const resumeInput = document.querySelector('#careerResume');
+    const resumeFile = resumeInput && resumeInput.files && resumeInput.files[0] ? resumeInput.files[0].name : '';
+
+    if (name.length < 2) {
+      if (careerStatus) careerStatus.textContent = 'Please enter your full name.';
+      document.querySelector('#careerName')?.focus();
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      if (careerStatus) careerStatus.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+      document.querySelector('#careerPhone')?.focus();
+      return;
+    }
+    if (!role) {
+      if (careerStatus) careerStatus.textContent = 'Please select a position to apply for.';
+      document.querySelector('#careerRole')?.focus();
+      return;
+    }
+
+    const lines = [
+      `Hi ${typeof BUSINESS_PHONE !== 'undefined' ? 'MyHomeParlour' : 'MyHomeParlour'}, I would like to apply for a job:`,
+      '',
+      `Name: ${name}`,
+      `Mobile: ${phone}`,
+      `Position: ${role}`
+    ];
+    if (email) lines.push(`Email: ${email}`);
+    if (resumeFile) lines.push(`Resume: ${resumeFile} (I will attach it here)`);
+    lines.push('', 'Please let me know the next steps.');
+
+    const waUrl = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (careerStatus) {
+      careerStatus.textContent = resumeFile
+        ? 'Opening WhatsApp — please attach your selected resume file in the chat.'
+        : 'Opening WhatsApp with your application details…';
+    }
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+}
+
+
+/* 1-Second Smooth Brand Preloader */
+(function () {
+  const loader = document.getElementById('mhpPreloader');
+  if (!loader) return;
+  const hide = () => {
+    loader.classList.add('is-done');
+    window.setTimeout(() => loader.remove(), 400);
+  };
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(hide, prefersReduced ? 120 : 1000);
+})();

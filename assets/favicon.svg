@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MyHomeParlour">
+  <defs>
+    <linearGradient id="mhpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E85"/>
+      <stop offset="48%" stop-color="#E60063"/>
+      <stop offset="100%" stop-color="#7A003E"/>
+    </linearGradient>
+    <linearGradient id="mhpSheen" x1="0%" y1="0%" x2="0%" y2="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mhpGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBA8"/>
+      <stop offset="100%" stop-color="#F5B942"/>
+    </linearGradient>
+  </defs>
+  <!-- Edge-to-edge rounded app icon -->
+  <rect width="64" height="64" rx="16" fill="url(#mhpBg)"/>
+  <!-- Subtle glossy top sheen -->
+  <rect x="2" y="2" width="60" height="30" rx="14" fill="url(#mhpSheen)"/>
+  <!-- Crisp golden-white inner accent ring -->
+  <rect x="3" y="3" width="58" height="58" rx="13.5" fill="none" stroke="#FFE599" stroke-opacity="0.32" stroke-width="1"/>
+  <!-- Minimalist house roofline -->
+  <path d="M12.5 31L32 14.5L51.5 31" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Smooth luxury curved lotus petals -->
+  <path d="M32 24.5C36.5 30.5 36.8 38.5 32 45.5C27.2 38.5 27.5 30.5 32 24.5Z" fill="#FFFFFF"/>
+  <path d="M31.6 45.2C23.5 44.5 18 39 17.5 32.5C24 33 28.5 37.5 31.6 45.2Z" fill="#FFE0EE"/>
+  <path d="M32.4 45.2C40.5 44.5 46 39 46.5 32.5C40 33 35.5 37.5 32.4 45.2Z" fill="#FFE0EE"/>
+  <!-- Elegant golden glow dot -->
+  <circle cx="32" cy="51.2" r="2.7" fill="url(#mhpGold)"/>
+</svg>
