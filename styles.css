@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+/* Google Fonts loaded asynchronously in index.html for faster FCP/LCP */
 
 :root {
   --champagne: #C69A45;
@@ -206,7 +206,7 @@ select:focus-visible,
   align-items: flex-end;
   overflow: hidden;
   padding: 130px 9% 60px;
-  background: var(--ivory) url("assets/hero-makeup-poster.jpg") center / cover no-repeat;
+  background: linear-gradient(145deg, #1b0f19 0%, #2d1427 100%) !important;
 }
 
 .hero-background-video {
@@ -6788,7 +6788,7 @@ img {
   align-items: center !important;
   justify-content: flex-start !important;
   padding: clamp(56px, 8vw, 96px) max(6%, calc((100vw - 1280px) / 2)) !important;
-  background: #201720 url("assets/hero-makeup-poster.jpg") center 25% / cover no-repeat;
+  background: linear-gradient(145deg, #1b0f19 0%, #2d1427 100%) !important;
 }
 
 .hero-background-video {
@@ -7225,7 +7225,7 @@ p,
   justify-content: flex-start !important;
   padding: clamp(48px, 6vw, 76px) max(6%, calc((100vw - 1320px) / 2)) !important;
   overflow: hidden;
-  background: #201720 url("assets/hero-makeup-poster.jpg") center 20% / cover no-repeat;
+  background: linear-gradient(145deg, #1b0f19 0%, #2d1427 100%) !important;
 }
 
 /* Crystal-clear, razor-sharp HD video rendering (no scaling blur) */
@@ -8086,7 +8086,7 @@ p,
   padding: 110px max(5%, calc((100vw - 1380px) / 2)) clamp(44px, 7vh, 76px) !important;
   overflow: hidden !important;
   border-bottom: 0 !important;
-  background: #141016 url("assets/hero-makeup-poster.jpg") center 18% / cover no-repeat !important;
+  background: linear-gradient(145deg, #1b0f19 0%, #2d1427 100%) !important;
 }
 
 .hero.hero-cinema .hero-background-video {
