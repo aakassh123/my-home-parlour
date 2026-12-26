@@ -6,6 +6,12 @@
     cartKey: 'mhp_cart_v1'
   };
 
+  function normAsset(src) {
+    if (!src) return '/assets/offer-female-salon.jpg';
+    if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('/')) return src;
+    return `/${src}`;
+  }
+
   function loadCart() {
     try {
       const raw = localStorage.getItem(cfg.cartKey);
@@ -91,7 +97,7 @@
         <div class="mhp-cart-foot" id="mhpCartFoot">
           <div class="mhp-cart-customer">
             <input type="text" id="mhpCartName" placeholder="Your Name (optional)">
-            <input type="text" id="mhpCartCity" placeholder="City / Area (e.g. Gorakhpur, Noida)">
+            <input type="text" id="mhpCartCity" placeholder="City / Area (e.g. Lucknow, Delhi, Noida, Gorakhpur)">
           </div>
           <div class="mhp-cart-summary">
             <div class="mhp-sum-row"><span>Total Amount</span><strong id="mhpCartTotalAmt">₹0</strong></div>
@@ -164,7 +170,7 @@
       listEl.innerHTML = `
         <div class="mhp-cart-empty">
           <p>Your cart is empty.</p>
-          <a href="services.html" class="mhp-cart-browse">Browse Services &amp; Rates →</a>
+          <a href="/services.html" class="mhp-cart-browse">Browse Services &amp; Rates →</a>
         </div>
       `;
       if (footEl) footEl.style.display = 'none';
@@ -174,7 +180,7 @@
     if (footEl) footEl.style.display = 'flex';
     listEl.innerHTML = items.map(item => `
       <div class="mhp-cart-row">
-        <img src="${item.image}" alt="${item.name}" width="54" height="54">
+        <img src="${normAsset(item.image)}" alt="${item.name}" width="54" height="54">
         <div class="mhp-cart-row-info">
           <strong>${item.name}</strong>
           <span>₹${item.price} × ${item.qty} = <b>₹${item.price * item.qty}</b></span>

@@ -815,6 +815,41 @@ button { cursor: pointer; }
   .offers-nav { display: none; }
   .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+/* Subtle Breadcrumb & Footer SEO Links */
+.cat-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--soft);
+  margin: 0 0 12px;
+}
+.cat-breadcrumb a {
+  color: var(--plum);
+  font-weight: 500;
+}
+.cat-breadcrumb a:hover {
+  color: var(--pink);
+  text-decoration: underline;
+}
+.cat-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.cat-footer-links a {
+  color: var(--plum);
+  font-weight: 500;
+}
+.cat-footer-links a:hover {
+  color: var(--pink);
+  text-decoration: underline;
+}
+
 @media (max-width: 560px) {
   .vip-banner { grid-template-columns: 1fr; text-align: center; }
   .vip-card-inner { transform: none; }

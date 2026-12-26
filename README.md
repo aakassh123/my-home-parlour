@@ -1,21 +1,37 @@
-# MyHomeParlour — website demonstration
+# MyHomeParlour — Salon & Beauty Services at Home
 
-A responsive single-page website for MyHomeParlour, a premium at-home beauty and salon service brand. It is a static site and does not connect to a live booking system.
+Production static website for **MyHomeParlour** (`https://www.myhomeparlour.com/`), offering hygienic at-home salon, beauty parlour, bridal, spa, mehendi, and men's grooming services across India — with priority focus on **Lucknow, Delhi, Noida, and Gorakhpur**.
 
-The visual theme uses MyHomeParlour's dark pink (#E60063), deep magenta (#A50050), light pink (#FCE4EF), very light pink (#FFF5F9), white and dark charcoal palette, with minimal champagne-gold accents. Playfair Display and Poppins, a full-height video hero, editorial section typography, carefully spaced service cards and restrained motion carry the same visual identity throughout the page.
+## Verified Business Details
 
-## Open it
+- **Brand:** MyHomeParlour
+- **Live Domain:** `https://www.myhomeparlour.com/`
+- **Phone / WhatsApp:** `+91 92899 28673`
+- **Email:** `Myhomeparlour1024@gmail.com`
+- **Head Office:** Sector 41, Noida, Uttar Pradesh, India
 
-Open `index.html` in a current browser, or serve the folder locally with `python -m http.server 8000` and visit `http://localhost:8000`. A local server is recommended for reliable video playback. No build tools are required.
+## Site Architecture
 
-## Included interactions
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Main homepage with cinematic hero video, services matrix, about video, gallery, Pan-India coverage, reviews preview carousel, FAQs, contact, career WhatsApp form |
+| `services.html` | Complete catalog of 98+ priced services across 15 categories & subcategories with live search and WhatsApp cart |
+| `offers.html` | VIP banners & 13 curated facial/mega combo packages with details modal and cart checkout |
+| `lucknow/index.html` | Dedicated SEO landing page for Lucknow, Uttar Pradesh |
+| `delhi/index.html` | Dedicated SEO landing page for Delhi |
+| `noida/index.html` | Dedicated SEO landing page for Noida (Head Office city) |
+| `gorakhpur/index.html` | Dedicated SEO landing page for Gorakhpur, Uttar Pradesh |
+| `404.html` | Branded custom 404 page (`noindex, follow`) |
+| `catalog-data.js` | Shared config, 15 category metadata entries, and 98 priced services |
+| `cart-ui.js` | Shared `localStorage` cart drawer with direct WhatsApp order checkout |
+| `sitemap.xml` / `robots.txt` | XML sitemap (7 canonical URLs) & crawler instructions |
+| `site.webmanifest` | Web app manifest & icons |
+| `vercel.json` | Security & long-term static asset caching headers for Vercel |
 
-- Responsive Home, Services, About Us, Gallery, Career, and Contact Us navigation
-- At-home beauty hero, service filters, service cards, and a one-at-a-time animated service showcase
-- About, benefits, four-step booking guide, gallery, reviews placeholder, contact, and careers sections
-- Appointment request preview with service, date, preferred time, customer details, address, and PIN validation
-- Preview-only booking: no personal details are transmitted and no slot is reserved
-- Verified customer reviews, business contact details, job listings, and application/contact endpoints are intentionally not fabricated; their forms remain unavailable until configured
-- Expandable FAQs, responsive mobile navigation, and reduced-motion support
+## Local Preview
 
-Service cards and the gallery use individually named image crops with descriptive alt text; the crops are derived from `assets/service-sprite.png`. The favicon is a square crop of the official logo emblem. `robots.txt`, `sitemap.xml`, and canonical metadata target `https://myhomeparlour.com/`; update these if the production domain changes. The full-bleed hero video shows the woman’s makeup first, followed by the man’s, and loops muted for 38 seconds at the source’s native 1346×752 resolution. Reduced-motion preferences show the still poster instead. Google Fonts are loaded from the internet; system fonts are used if they are unavailable.
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000` in your browser. No build step is required.

@@ -89,7 +89,7 @@ function localDateValue(date) {
   return `${year}-${month}-${day}`;
 }
 
-dateInput.min = localDateValue(new Date());
+if (dateInput) dateInput.min = localDateValue(new Date());
 
 function observeRevealTargets(root = document) {
   const targets = root.querySelectorAll('.reveal-on-scroll:not(.is-visible)');
@@ -528,7 +528,7 @@ if (careerForm) {
     }
 
     const lines = [
-      `Hi ${typeof BUSINESS_PHONE !== 'undefined' ? 'MyHomeParlour' : 'MyHomeParlour'}, I would like to apply for a job:`,
+      'Hi MyHomeParlour, I would like to apply for a job:',
       '',
       `Name: ${name}`,
       `Mobile: ${phone}`,
